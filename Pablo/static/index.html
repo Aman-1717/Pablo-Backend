@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peblo Mini Quiz Engine</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AI Learning Platform Prototype</p>
+          <h1>Peblo Dynamic Content Ingestion + Adaptive Quiz Engine</h1>
+          <p>
+            A final-year style full-stack AI application for ingesting educational content,
+            generating traceable quizzes, and adapting learning difficulty using student performance analytics.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="seed-btn">Seed sample sources</button>
+          <button id="refresh-dashboard-btn" class="secondary">Refresh dashboard</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="stats-grid">
+        <article class="stat-card"><span>Total Sources</span><strong id="stat-sources">0</strong></article>
+        <article class="stat-card"><span>Total Chunks</span><strong id="stat-chunks">0</strong></article>
+        <article class="stat-card"><span>Total Questions</span><strong id="stat-questions">0</strong></article>
+        <article class="stat-card"><span>Total Students</span><strong id="stat-students">0</strong></article>
+        <article class="stat-card"><span>Total Answers</span><strong id="stat-answers">0</strong></article>
+      </section>
+
+      <section class="layout-grid">
+        <div class="column">
+          <section class="card">
+            <div class="section-title">
+              <h2>Content ingestion</h2>
+              <span class="badge">PDF → chunks → questions</span>
+            </div>
+            <form id="ingest-form" class="form-grid">
+              <input type="file" name="file" accept="application/pdf" required />
+              <div class="form-row">
+                <input type="number" name="grade" placeholder="Grade (optional, auto-detected if blank)" min="1" />
+                <input type="text" name="subject" placeholder="Subject" />
+              </div>
+              <input type="text" name="topic" placeholder="Topic" />
+              <button type="submit">Upload PDF</button>
+            </form>
+            <pre id="ingest-output">Waiting for ingestion...</pre>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <h2>Source browser</h2>
+              <span class="badge">Traceability</span>
+            </div>
+            <select id="source-select">
+              <option value="">Select a source</option>
+            </select>
+            <div id="source-summary" class="stack muted">No source selected.</div>
+            <div id="source-chunks" class="stack"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <h2>Knowledge distributions</h2>
+              <span class="badge">Analytics</span>
+            </div>
+            <div class="distribution-grid">
+              <div>
+                <h3>Subjects</h3>
+                <div id="subject-distribution" class="stack small"></div>
+              </div>
+              <div>
+                <h3>Topics</h3>
+                <div id="topic-distribution" class="stack small"></div>
+              </div>
+              <div>
+                <h3>Question types</h3>
+                <div id="type-distribution" class="stack small"></div>
+              </div>
+              <div>
+                <h3>Difficulties</h3>
+                <div id="difficulty-distribution" class="stack small"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="card">
+            <div class="section-title">
+              <h2>Quiz generation studio</h2>
+              <span class="badge">LLM + fallback</span>
+            </div>
+            <form id="generate-form" class="form-grid">
+              <div class="form-row">
+                <input type="text" name="topic" placeholder="Topic (e.g. Shapes)" />
+                <input type="text" name="subject" placeholder="Subject filter" />
+              </div>
+              <div class="form-row">
+                <select name="source_id" id="generate-source-select">
+                  <option value="">All sources</option>
+                </select>
+                <select name="difficulty">
+                  <option value="easy">easy</option>
+                  <option value="medium">medium</option>
+                  <option value="hard">hard</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="number" name="questions_per_chunk" value="3" min="1" max="6" />
+                <input type="number" name="max_chunks" value="10" min="1" max="25" />
+              </div>
+              <div class="button-row">
+                <button type="submit" data-generate-mode="reuse">Generate / reuse stored</button>
+                <button type="submit" class="secondary" data-generate-mode="fresh">Generate fresh</button>
+              </div>
+            </form>
+            <div id="generate-summary" class="stack muted">Step 1: choose a source or filters, then decide whether to reuse stored questions or create a fresh set.</div>
+            <p class="muted">Recommended demo flow: pick one source, leave topic and subject blank unless you want to narrow scope, start with Generate / reuse stored, then try Generate fresh if you want a new set.</p>
+            <pre id="generate-output">No generated questions yet.</pre>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <h2>Quiz player</h2>
+              <span class="badge">Fixed + adaptive</span>
+            </div>
+            <form id="fetch-form" class="form-grid">
+              <div class="form-row">
+                <input type="text" name="student_id" value="S001" placeholder="Student ID" />
+                <input type="text" name="topic" placeholder="Topic filter" />
+              </div>
+              <div class="form-row">
+                <input type="text" name="subject" placeholder="Subject filter" />
+                <select name="difficulty">
+                  <option value="">Select fixed difficulty</option>
+                  <option value="easy">easy</option>
+                  <option value="medium">medium</option>
+                  <option value="hard">hard</option>
+                </select>
+              </div>
+              <div class="button-row">
+                <button type="submit" data-quiz-mode="fixed">Load fixed quiz</button>
+                <button type="submit" class="secondary" data-quiz-mode="adaptive">Load adaptive quiz</button>
+              </div>
+            </form>
+            <div id="quiz-summary" class="stack muted">Step 2: choose fixed mode for predictable testing or adaptive mode for student-driven progression.</div>
+            <p class="muted">Fixed mode uses the selected difficulty exactly. Adaptive mode ignores the difficulty dropdown and follows the student profile and recommendation.</p>
+            <div id="quiz-list" class="stack"></div>
+            <div id="answer-summary" class="stack muted">Step 3: answer a question to see the result, the difficulty change, and the recommended next action.</div>
+            <pre id="student-output">Detailed submission record will appear here.</pre>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <h2>Student analytics dashboard</h2>
+              <span class="badge">Personalized learning</span>
+            </div>
+            <form id="student-dashboard-form" class="form-row">
+              <input type="text" id="dashboard-student-id" value="S001" placeholder="Student ID" />
+              <button type="submit">Load student dashboard</button>
+            </form>
+            <div id="student-profile" class="stack muted">No student dashboard loaded yet.</div>
+            <div id="student-recommendation" class="stack"></div>
+            <div>
+              <h3>Topic mastery</h3>
+              <div id="topic-progress" class="stack"></div>
+            </div>
+            <div>
+              <h3>Recent answers</h3>
+              <div id="answer-history" class="stack"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

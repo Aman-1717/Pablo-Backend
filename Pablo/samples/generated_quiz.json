@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Choose the correct answer: A triangle has ____ sides.",
+    "type": "MCQ",
+    "options": ["2", "3", "4", "5"],
+    "answer": "3",
+    "difficulty": "easy",
+    "source_chunk_id": "SRC_SAMPLE_MATH_CH_01"
+  },
+  {
+    "question": "True or False: Plants need sunlight to grow.",
+    "type": "TRUE_FALSE",
+    "options": ["True", "False"],
+    "answer": "True",
+    "difficulty": "easy",
+    "source_chunk_id": "SRC_SAMPLE_SCIENCE_CH_01"
+  },
+  {
+    "question": "Fill in the blank: Plants release ____ during photosynthesis.",
+    "type": "FILL_BLANK",
+    "options": null,
+    "answer": "oxygen",
+    "difficulty": "easy",
+    "source_chunk_id": "SRC_SAMPLE_SCIENCE_CH_01"
+  }
+]

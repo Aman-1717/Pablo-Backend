@@ -1,0 +1,18 @@
+[
+  {
+    "source_id": "SRC_SAMPLE_MATH",
+    "chunk_id": "SRC_SAMPLE_MATH_CH_01",
+    "grade": 1,
+    "subject": "Math",
+    "topic": "Numbers, Counting and Shapes",
+    "text": "A triangle has three sides. After 19 comes 20. A square has four equal sides. A circle is round. A rectangle has four corners."
+  },
+  {
+    "source_id": "SRC_SAMPLE_SCIENCE",
+    "chunk_id": "SRC_SAMPLE_SCIENCE_CH_01",
+    "grade": 3,
+    "subject": "Science",
+    "topic": "Plants and Animals",
+    "text": "Plants need sunlight to grow. Leaves make food for the plant. Roots absorb water from the soil. Plants release oxygen during photosynthesis."
+  }
+]
